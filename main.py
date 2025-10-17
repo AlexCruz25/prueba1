@@ -12,9 +12,14 @@ app = FastAPI()
 @app.post("/webhook")
 async def receive_webhook(request: Request):
     data = await request.json()
-    print("\n🧾 Notificación recibida:")
+    if data.get("type") == "test":
+        print("💡 Evento de prueba recibido, ignorando")
+        return {"status": "ok"}
+    
+    print("\n🧾 Notificación real recibida:")
     print(json.dumps(data, indent=4, ensure_ascii=False))
     return {"status": "ok"}
+
 
 @app.get("/")
 def root():
