@@ -14,13 +14,13 @@ async def receive_webhook(request: Request):
     try:
         data = await request.json()
     except Exception:
-        # Si llega algo que no es JSON válido
-        return {"status": "ok"}
+        return {"status": "ok"}  # Devuelve 200 incluso si no es JSON válido
 
     if data.get("type") == "test":
-        print("💡 Evento de prueba recibido")
+        print("💡 Evento de prueba recibido, ignorando")
         return {"status": "ok"}  # Devuelve 200
 
+    # Eventos reales
     print("\n🧾 Notificación real recibida:")
     print(json.dumps(data, indent=4, ensure_ascii=False))
     return {"status": "ok"}
