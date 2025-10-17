@@ -1,0 +1,11 @@
+# Entornos y dependencias
+venv/
+__pycache__/
+*.pyc
+
+# Archivos de entorno
+.env
+
+# Archivos temporales
+*.log
+*.sqlite3
